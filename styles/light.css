@@ -1,16 +1,23 @@
-/*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
 :root.theme-light {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
+  color-scheme: light;
+  --background-image: var(--light-background-image);
+  --rec-display: none;
 }
 
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+@media (prefers-color-scheme: light) {
+  :root:not(.theme-dark, .theme-light) {
+    color-scheme: light;
+    --background-image: var(--light-background-image);
+    --rec-display: none;
+  }
+}
+
+:root:not(.theme-dark) {
+  --background-color: light-dark(var(--light-background-color), var(--dark-background-color));
+  --accent-color: light-dark(var(--light-accent-color), var(--dark-accent-color));
+  --text-color: light-dark(var(--light-text-color), var(--dark-text-color));
+  --display-color: light-dark(var(--light-display-color), var(--dark-display-color));
+  --decoration-color: light-dark(var(--light-text-color), var(--dark-accent-color));
+  --on-accent-color: light-dark(var(--light-text-color), var(--dark-background-color));
+  --button-hover-color: light-dark(var(--light-hover-color), var(--dark-hover-color));
 }

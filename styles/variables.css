@@ -1,4 +1,29 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+:root {
+  --page-padding: 10px;
+  --section-gap: 50px;
+  --gallery-gap: 10px;
+  --cover-title-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+
+  --dark-background-color: #000028;
+  --dark-background-image: url(../images/cover-image-dark.png);
+  --dark-accent-color: #ff0070;
+  --dark-text-color: #f1b2ce;
+  --dark-display-color: #db00ff;
+  --dark-hover-color: rgb(255 0 112 / 40%);
+
+  --light-background-color: #fff1f7;
+  --light-background-image: url(../images/cover-image-light.png);
+  --light-accent-color: #ff8dcb;
+  --light-text-color: #353430;
+  --light-display-color: #ffc2e6;
+  --light-hover-color: rgb(53 52 48 / 40%);
+}
+
+@media (width >= 768px) {
+  :root {
+    --page-padding: 20px;
+    --section-gap: 80px;
+    --gallery-gap: 20px;
+    --cover-title-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
